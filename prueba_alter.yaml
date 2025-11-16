@@ -1,0 +1,34 @@
+mt:
+  states: [q0, qf]
+  input_alphabet: [a, b]
+  tape_alphabet: [a, b, B]
+  initial_state: q0
+  accept_states: [qf]
+
+  transitions:
+    # Cambiar a -> b
+    - state: q0
+      read: a
+      write: b
+      move: R
+      next: q0
+
+    # Cambiar b -> a
+    - state: q0
+      read: b
+      write: a
+      move: R
+      next: q0
+
+    # Si encuentra blanco, termina
+    - state: q0
+      read: B
+      write: B
+      move: S
+      next: qf
+
+  inputs:
+    - "aabb"
+    - "abba"
+    - "bbaa"
+    - "abab"

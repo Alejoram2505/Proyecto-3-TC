@@ -1,0 +1,79 @@
+mt:
+  states: [q0, q1, q2, q3, q4, qf]
+  input_alphabet: [a, b]
+  tape_alphabet: [a, b, X, Y, B]
+  initial_state: q0
+  accept_states: [qf]
+
+  transitions:
+    # q0: busca la primera 'a' sin marcar y la marca con 'X'
+    - state: q0
+      read: a
+      write: X
+      move: R
+      next: q1
+
+    # q0: si encuentra 'X', salta
+    - state: q0
+      read: X
+      write: X
+      move: R
+      next: q0
+
+    # q0: si sólo quedan 'Y' o blancos, termina aceptando
+    - state: q0
+      read: Y
+      write: Y
+      move: R
+      next: q0
+
+    - state: q0
+      read: B
+      write: B
+      move: S
+      next: qf
+
+    # q1: busca la primera 'b' a la derecha para marcarla con 'Y'
+    - state: q1
+      read: a
+      write: a
+      move: R
+      next: q1
+
+    - state: q1
+      read: Y
+      write: Y
+      move: R
+      next: q1
+
+    - state: q1
+      read: b
+      write: Y
+      move: L
+      next: q2
+
+    # q2: regresa al inicio (izquierda) hasta el primer X o blanco
+    - state: q2
+      read: a
+      write: a
+      move: L
+      next: q2
+
+    - state: q2
+      read: Y
+      write: Y
+      move: L
+      next: q2
+
+    - state: q2
+      read: X
+      write: X
+      move: R
+      next: q0
+
+  inputs:
+    - "ab"
+    - "aabb"
+    - "aaabbb"
+    - "aab"
+    - "abb"
